@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>아스파라거스 입경 시기 안내</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1a13);--ink:light-dark(#14251a,#eef5ec);--soft:light-dark(#4d6154,#a9bcae);--line:light-dark(#8fa395,#5b7263);--deep:light-dark(#1f5a36,#183f28);--on:#f6fbf2;--tip:light-dark(#6a3d7c,#d3a6e6);--pale:light-dark(#eaf3df,#17271c);--bad:light-dark(#a3271c,#ffb0a5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+h1{font-size:clamp(30px,5vw,42px);line-height:1.15;margin:0;font-weight:700}h2{font-size:21px;margin:0 0 14px;line-height:1.3}p{margin:0}
+.in{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>header{padding-block:30px 22px}header p{margin-top:8px;color:var(--soft);max-width:60ch}header b{color:var(--tip);font-weight:500}</style>
+<header class="in"><h1>아스파라거스 입경 시기 안내</h1><p>첫 7일 수확기록으로 연간 총 상품수량을 예측하고, 그 절반을 거두는 날을 알려 줍니다. <b>시험 운영 중</b></p></header>
+<style>
+main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);max-width:1120px;margin:auto}
+form{background:var(--pale);padding:26px max(16px,3vw)}
+label{display:block;font-weight:500;margin-top:14px}label small{font-weight:400;color:var(--soft);font-size:14px}
+.f{display:flex;align-items:center;border:1px solid var(--line);border-radius:6px;background:var(--bg);margin-top:4px}
+.f:focus-within{outline:3px solid var(--tip);outline-offset:1px}
+input{flex:1;width:100%;min-height:46px;border:0;background:none;color:inherit;font:inherit;font-size:17px;padding:0 12px;outline:0}
+.f span{padding-right:12px;color:var(--soft);white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+hr{border:0;border-top:1px solid var(--line);margin:22px 0 18px}
+#msg{color:var(--bad);margin-top:14px;min-height:1.6em}#ex{font-size:14px;color:var(--soft)}
+button{min-height:44px;padding:0 18px;border-radius:6px;font:inherit;font-weight:500;cursor:pointer;border:1px solid currentColor;background:none;color:inherit}button:focus-visible{outline:3px solid var(--tip);outline-offset:2px}
+#out{background:var(--deep);color:var(--on);padding:26px max(16px,3vw);display:flex;flex-direction:column;gap:20px}
+#out dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}dt{font-size:15px;opacity:.85}dd{margin:0;font-size:clamp(24px,3.4vw,32px);font-weight:700;line-height:1.2}dd small{font-size:15px;font-weight:400;display:block;margin-top:3px;opacity:.85}
+#day{font-size:clamp(34px,6vw,52px);font-weight:700;line-height:1.1}
+#out svg{display:block;width:100%;height:auto}
+.note{font-size:14px;opacity:.9}
+@media(max-width:700px){main{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<form id="form"><h2>수확기록 입력</h2><p id="ex">처음 보이는 값은 예시입니다. 우리 포장 기록으로 바꿔 주세요.</p>
+<label for="name">품종·포장 이름 <small>(선택)</small></label><div class="f"><input id="name" value="예시 포장" autocomplete="off"></div>
+<div class="two"><div><label for="plants">조사 주수</label><div class="f"><input id="plants" type="number" inputmode="numeric" min="1" step="1" value="30"><span>주</span></div></div>
+<div><label for="start">첫 상품 수확일</label><div class="f"><input id="start" type="date" value="2026-04-15"></div></div></div>
+<hr><h2>첫 7일 기록 <small style="font-weight:400;font-size:15px">(첫날 포함, 상품만)</small></h2>
+<div class="two"><div><label for="early" style="margin-top:0">상품수량 합계</label><div class="f"><input id="early" type="number" inputmode="decimal" min="0" step="any" value="2.7"><span>kg</span></div></div>
+<div><label for="count" style="margin-top:0">상품 순 개수</label><div class="f"><input id="count" type="number" inputmode="numeric" min="1" step="1" value="105"><span>개</span></div></div></div>
+<hr><h2>오늘까지 기록</h2>
+<div class="two"><div><label for="today" style="margin-top:0">기록일</label><div class="f"><input id="today" type="date" value="2026-04-23"></div></div>
+<div><label for="now" style="margin-top:0">누적 상품수량</label><div class="f"><input id="now" type="number" inputmode="decimal" min="0" step="any" value="3.0"><span>kg</span></div></div></div>
+<p id="msg" role="alert"></p><button type="button" id="reset">입력값 지우기</button></form>
+<section id="out" aria-live="polite"><div><dt id="dayt">입경 기준량 도달 예상일</dt><div id="day">－</div><p id="daysub"></p></div>
+<svg viewBox="0 0 600 132" role="img" aria-label="예측한 연간 수량 중 지금까지 거둔 비율"><defs><clipPath id="sp"><path d="M0 46H452C500 40 560 50 596 70C560 90 500 100 452 94H0Z"/></clipPath><clipPath id="cut"><rect id="bar" x="0" y="0" width="0" height="132"/></clipPath></defs>
+<g clip-path="url(#sp)"><rect y="36" width="600" height="70" fill="#fff" opacity=".2"/><g clip-path="url(#cut)"><rect y="36" width="600" height="70" fill="#a9d36b"/><rect y="78" width="600" height="28" fill="#7fb247"/></g><g fill="none" stroke="#1f5a36" stroke-width="3" opacity=".55"><path d="M96 46l26 24-26 24M214 46l26 24-26 24M340 46l26 24-26 24M444 46l30 24-30 24M486 46l28 24-28 24M524 50l24 20-24 20"/></g></g>
+<path d="M300 30V108" stroke="#fff" stroke-width="3" stroke-dasharray="6 5"/><text x="300" y="20" text-anchor="middle" fill="#fff" font-size="19">입경 기준 50%</text><text id="pct" y="129" fill="#fff" font-size="19">0%</text></svg>
+<dl><div><dt>예상 연간 총 상품수량</dt><dd id="total">－</dd></div><div><dt>입경 기준량(예측의 50%)</dt><dd id="half">－</dd></div><div><dt>기준량까지 남은 수량</dt><dd id="left">－</dd></div><div><dt>최근 하루 수확량</dt><dd id="rate">－</dd></div></dl>
+<p id="warn" class="note"></p><div><button type="button" id="copy">결과 복사</button> <span id="copied" class="note" role="status"></span></div></section>
+</main>
+<style>.more{padding-block:34px 44px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 44px}.more ol,.more ul{margin:0;padding-left:1.25em}.more li{margin-bottom:6px}footer{background:var(--pale);padding-block:20px;font-size:15px;color:var(--soft)}@media(max-width:700px){.more{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="in more"><div><h2>이렇게 쓰세요</h2><ol><li>첫 상품을 수확한 날부터 7일 동안 상품 무게와 순 개수를 적습니다.</li><li>7일이 지나면 위 칸에 합계를 넣습니다. 이 값은 그대로 둡니다.</li><li>그 뒤에는 기록일과 누적 상품수량만 바꿔 넣습니다.</li></ol></div>
+<div><h2>결과를 볼 때 알아둘 점</h2><ul><li>2026년 농업기술원 시험포장 27품종·54구의 봄·여름 수확기록으로 만든 값입니다. 연간 수량은 8월 7일까지의 합계입니다.</li><li id="acc"></li><li>50%는 입경을 검토하는 통상 기준입니다. 순의 굵기와 생육 상태를 보고 함께 판단하세요.</li><li>예상일은 최근 수확 속도가 이어진다고 보고 계산합니다.</li></ul></div></section>
+<footer><div class="in">강원특별자치도농업기술원 원예연구과 · (033) 248-6015<br>입력한 값은 이 기기에서만 계산하며 다른 곳으로 보내지 않습니다.</div></footer>
+<script>
+// 연간 총 상품수량 예측모형. 모형을 바꿀 때는 이 파일만 교체한다.
+// 각 나무: [변수번호(0=7일 상품수량 g/주, 1=상품 순 개수 개/주, 2=평균 순 무게 g/개), 분기값, 이하일 때 값, 초과일 때 값]
+const GBM={init:141.88135924101442,lr:0.05,trees:[[0,118.42748641967773,-19.734698545388213,35.0529264732713],[0,114.90482711791992,-21.06795867335091,50.805263932804685],[0,116.60679626464844,-14.319978413552272,39.67803504250598],[1,3.9310344457626343,-14.021688363042,20.196439464465676],[0,115.55911636352539,-16.144907380552677,39.56004389237926],[0,115.71197128295898,-8.932309362556339,29.167948713695743],[0,115.71197128295898,-9.593300583444968,30.95007735010081],[0,115.71197128295898,-9.050170519787224,36.41303941039591],[1,3.6729063987731934,-12.755501916582537,16.324663827437604],[0,115.71197128295898,-8.544827139133545,26.435504384318083],[0,115.71197128295898,-13.050580302789223,23.315368063919852],[0,115.55911636352539,-11.834285472148983,24.485860167892334],[0,114.17428588867188,-14.071034962115975,21.42062953067267],[0,78.02285766601562,-21.220483918668773,11.119510919373559],[0,115.71197128295898,-7.609160311174718,31.367638963852684],[2,20.82424259185791,-32.89266629181975,7.887213697250971],[2,19.867104530334473,-44.434473196771634,6.178847381168759],[0,104.03931045532227,-11.104557014990094,16.07260744858877],[2,19.867104530334473,-36.06946217086158,7.962753321155184],[0,115.71197128295898,-10.421933928063172,26.48331076959718],[0,116.60679626464844,-6.3266405781927135,18.090612707735566],[0,78.02285766601562,-16.366213744005925,6.900744594147295],[2,28.470600128173828,-8.829443894955578,17.66975369714036],[0,112.49911499023438,-8.156867599053003,17.632953352671557],[0,78.48285675048828,-16.074122522917747,8.78307395183169],[0,122.78792953491211,-4.340498621356873,16.982374596864606],[1,5.482758522033691,3.4771449327900767,-30.62475266227083],[2,19.867104530334473,-31.963851316565417,2.645562894324903],[2,19.867104530334473,-35.797162978967705,1.2569765863577214],[1,5.482758522033691,4.8245444404395865,-28.392847580988736],[1,5.482758522033691,4.704899031720137,-26.42315087758298],[0,78.02285766601562,-14.908119497720014,5.8625814096497795],[2,18.653298377990723,37.35062079996676,-4.535662378475921],[2,20.82424259185791,-29.767076055115282,1.3251304631683785],[0,115.71197128295898,-3.424250930331496,25.179800969482095],[2,16.82657766342163,53.514605402141996,0.25399507188849163],[2,19.867104530334473,-32.0555437447641,4.922400789505298],[2,32.18729591369629,-1.792060704271371,22.360694233273218],[1,5.482758522033691,4.918994291643149,-35.12433401363878],[0,115.71197128295898,-3.83019894879195,21.547839324181652],[2,18.653298377990723,37.43638155269923,-2.6321902774169916],[0,115.71197128295898,-2.29320950758786,17.93187346218726],[2,18.700268745422363,35.67922295044366,-4.474714090971123],[0,78.02285766601562,-13.592238945116874,5.444255096682389],[1,2.965517282485962,12.323159840054526,-5.943884718220597],[0,40.284335136413574,48.999149792819495,3.605084949902505],[1,5.241379261016846,5.253449518730913,-38.986057795798615],[0,78.48285675048828,-11.972474312575308,6.728730919925092],[0,78.02285766601562,-16.407790408597517,5.3507344887944095],[0,40.34004878997803,47.70553306330061,0.4018828707784606],[2,19.867104530334473,-29.16412025935218,2.641221558232724],[1,5.224137783050537,3.153776592646884,-23.47269312120214],[2,19.867104530334473,-27.59733837887843,0.3884300022063724],[0,40.284335136413574,48.00064051241475,0.47866000350325744],[1,3.9310344457626343,-9.091891962929484,7.863443053477551],[0,78.02285766601562,-16.56956797268265,6.780963834405648],[2,19.823832511901855,-23.13589004822977,5.214070882774117],[2,18.653298377990723,34.46715817902719,-4.293337098695193],[2,16.82657766342163,46.31711807703475,2.318520022671202],[2,32.18729591369629,-4.995703711106553,16.74494276943512],[2,18.653298377990723,31.77769450313852,-0.8148913555724189],[1,5.482758522033691,4.9895016157910845,-21.83781998229638],[0,115.71197128295898,-3.969479942961741,18.32656907225104],[1,2.965517282485962,9.08724630958971,-5.304352986851159],[2,19.867104530334473,-35.0441992719391,-0.10823688736285984],[2,18.653298377990723,31.79544632486862,1.149638492761895],[0,115.71197128295898,-3.0606099588248403,13.142485235884882],[0,115.71197128295898,-9.061677055118755,8.286847768206977],[1,4.6379311084747314,0.24229311808459406,18.645529349089948],[0,114.90482711791992,-3.93414008266673,11.641455036439499],[0,78.02285766601562,-15.500741837416772,2.3377069162159416],[1,5.241379261016846,2.1103106273753918,-23.22637039942949],[1,5.482758522033691,3.185708170584095,-22.065051879458018],[2,18.653298377990723,31.060655640683507,-0.9940009841856994],[1,2.965517282485962,8.61092954055768,-8.635214546101007],[1,2.965517282485962,13.996492127114529,-4.762822550775362],[0,78.48285675048828,-6.991744450043334,9.299143123702544],[1,5.482758522033691,2.6309390024584616,-20.70715453761713],[1,4.017241358757019,-3.940820802347174,11.518335236794629],[0,64.26999855041504,-16.776147147926007,1.6636550513278],[0,64.92999839782715,-14.613438469803098,4.0467423956962625],[2,19.989630699157715,-24.546430209820574,-0.12977602712194916],[1,1.9019704461097717,44.148657971169484,-0.7510188763821282],[0,115.71197128295898,-6.839571717514108,13.325725517655524],[1,2.965517282485962,11.545365301139485,-3.655448036781111],[2,18.700268745422363,29.827809358209592,-3.544114512784949],[1,5.482758522033691,-0.29554678251333966,-28.560595605317435],[2,19.6479549407959,-40.07537326099653,0.7767133610909959],[1,5.482758522033691,3.607042893000076,-28.76182656808699],[2,18.700268745422363,30.174612747824582,-0.16763479656534885],[2,16.82657766342163,40.54400814565349,0.2321798779680645],[2,25.78002166748047,3.30628718462155,-11.271091035135456],[1,4.6379311084747314,0.23061479239625798,18.19341640151722],[0,78.74285888671875,-8.087857797181956,6.597316033863114],[1,5.482758522033691,2.7987878574727336,-26.21756398574126],[1,2.965517282485962,10.79553390810866,-6.152388615156491],[1,2.965517282485962,9.827784506461352,-6.644468887585166],[0,115.71197128295898,-3.0670709666391227,11.579932319132961],[1,4.6379311084747314,-3.1641628962970785,16.7353766046227],[1,4.710345029830933,-1.7704322452181493,15.46465880945628]]};
+const RANGE={"early_g":[26.717241379310344,181.8793103448276],"early_cnt":[1.3142857142857143,7.551724137931035],"early_wt":[15.812244897959182,44.28241758241758]};
+const META={name:"부스팅(GBM)",mae:"26.7",r2:"0.70",days:"3.3"};
+// x: 7일 상품수량(g/주), c: 순 개수(개/주), w: 순 무게(g/개) -> 8일째 이후 상품수량(g/주)
+function predictFuture(x,c,w){const f=[x,c,w];let s=GBM.init;for(const t of GBM.trees)s+=GBM.lr*(f[t[0]]<=t[1]?t[2]:t[3]);return Math.max(0,s)}
+if(typeof module!=="undefined")module.exports={predictFuture,RANGE,META};
+</script><script>{
+const $=i=>document.getElementById(i),ids=['name','plants','start','early','count','today','now'],KEY='asp-ipgyeong-1';
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)for(const i of ids)if(typeof d[i]==='string')$(i).value=d[i]}catch{}
+const D=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s);return m?new Date(+m[1],m[2]-1,+m[3]):null},gap=(a,b)=>Math.round((b-a)/864e5);
+const kg=v=>(v>=100?Math.round(v).toLocaleString('ko-KR'):v.toFixed(2))+' kg',md=d=>`${d.getMonth()+1}월 ${d.getDate()}일`;
+let text='';
+function blank(m){for(const i of['day','total','half','left','rate'])$(i).textContent='－';$('daysub').textContent='';$('warn').textContent='';$('pct').textContent='';$('bar').setAttribute('width',0);$('dayt').textContent='입경 기준량 도달 예상일';$('msg').textContent=m;text=''}
+function run(){
+ const n=+$('plants').value,e=+$('early').value,c=+$('count').value,v=+$('now').value,s=D($('start').value),t=D($('today').value);
+ if(!$('plants').value||!$('early').value||!$('count').value||!$('now').value||!s||!t)return blank('빈칸을 모두 채우면 결과가 나옵니다.');
+ if(!Number.isInteger(n)||n<1||!Number.isInteger(c)||c<1||!(e>0))return blank('주수와 순 개수는 1 이상의 정수, 첫 7일 상품수량은 0보다 커야 합니다.');
+ const after=gap(s,t)-6;
+ if(after<0)return blank('기록일은 첫 수확일부터 7일째 되는 날 이후여야 합니다.');
+ if(v<e)return blank('누적 상품수량은 첫 7일 상품수량보다 작을 수 없습니다.');
+ $('msg').textContent='';
+ const x=e*1000/n,cp=c/n,w=e*1000/c,total=(x+predictFuture(x,cp,w))*n/1000,half=total/2,left=Math.max(0,half-v),r=v/total*100,rate=after?(v-e)/after:e/7;
+ $('total').textContent=kg(total);$('half').textContent=kg(half);$('left').textContent=kg(left);$('rate').textContent=kg(rate);
+ const p=Math.min(100,r)*6;$('bar').setAttribute('width',p);$('pct').textContent=`지금 ${r.toFixed(1)}%`;$('pct').setAttribute('x',Math.min(Math.max(p-50,0),490));
+ let day,sub;$('dayt').textContent='입경 기준량 도달 예상일';
+ if(!left){$('dayt').textContent='입경 기준량';day='도달했습니다';sub='생육 상태를 확인하고 입경 시기를 검토하세요.'}
+ else if(!(rate>0)){day='계산 불가';sub='첫 7일 이후 늘어난 수확량이 없어 예상일을 계산할 수 없습니다.'}
+ else{const k=Math.ceil(left/rate-1e-9),q=new Date(t);q.setDate(q.getDate()+k);day=md(q);sub=`${md(t)} 기준 약 ${k}일 후`+(k>30?'. 지금 속도로는 봄 수확 안에 도달하지 못할 수 있습니다.':'')}
+ $('day').textContent=day;$('daysub').textContent=sub;
+ const out=[[x,RANGE.early_g],[cp,RANGE.early_cnt],[w,RANGE.early_wt]].some(([a,b])=>a<b[0]||a>b[1]);
+ $('warn').textContent=out?'입력한 첫 7일 기록이 시험포장에서 나온 범위를 벗어났습니다. 값을 다시 확인하고, 맞다면 결과는 참고로만 쓰세요.':'';
+ text=`[아스파라거스 입경 시기 안내] ${$('name').value}\n${md(t)} 누적 ${kg(v)} (예측의 ${r.toFixed(1)}%)\n예상 연간 총 상품수량 ${kg(total)}\n입경 기준량 ${kg(half)}, 남은 수량 ${kg(left)}\n${$('dayt').textContent}: ${day}`;
+}
+function save(){try{const d={};for(const i of ids)d[i]=$(i).value;localStorage.setItem(KEY,JSON.stringify(d))}catch{}}
+$('form').addEventListener('input',()=>{$('copied').textContent='';run();save()});$('form').addEventListener('submit',e=>e.preventDefault());
+$('reset').onclick=()=>{for(const i of ids)$(i).value='';save();run();$('name').focus()};
+$('copy').onclick=async()=>{if(!text)return $('copied').textContent='먼저 기록을 입력하세요.';try{await navigator.clipboard.writeText(text);$('copied').textContent='복사했습니다.'}catch{$('copied').textContent='복사하지 못했습니다. 화면을 캡처해 주세요.'}};
+$('acc').textContent=`품종을 바꿔 가며 확인한 예측 오차는 평균 ${META.mae}g/주입니다. 계산에는 ${META.name} 모형을 씁니다.`;
+run();
+}</script>
+</body></html>
